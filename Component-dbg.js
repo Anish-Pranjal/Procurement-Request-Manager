@@ -3,10 +3,9 @@ sap.ui.define(
     "sap/ui/core/UIComponent",
     "sap/ui/Device",
     "sap/m/MessageBox",
-    "sap/ui/core/util/MockServer",
     "procurement/model/models",
   ],
-  function (UIComponent, Device, MessageBox, MockServer, models) {
+  function (UIComponent, Device, MessageBox, models) {
     "use strict";
 
     return UIComponent.extend("procurement.Component", {
@@ -16,11 +15,6 @@ sap.ui.define(
       },
 
       init: function () {
-        // Start in-browser MockServer automatically when hosted on GitHub Pages
-        if (window.location.hostname.indexOf("github.io") !== -1) {
-          this._initMockServer();
-        }
-
         UIComponent.prototype.init.apply(this, arguments);
 
         this.setModel(models.createDeviceModel(), "device");
@@ -29,25 +23,6 @@ sap.ui.define(
         this._attachODataErrorHandling();
 
         this.getRouter().initialize();
-      },
-
-      _initMockServer: function () {
-        var oMockServer = new MockServer({
-          rootUri: "/v2/northwind/northwind.svc/",
-        });
-
-        MockServer.config({
-          autoRespond: true,
-          autoRespondAfter: 200,
-        });
-
-        var sPath = sap.ui.require.toUrl("procurement/localService/mainService");
-        oMockServer.simulate(sPath + "/metadata.xml", {
-          sMockdataBaseUrl: sPath + "/data",
-          bGenerateMissingMockData: true,
-        });
-
-        oMockServer.start();
       },
 
       _attachODataErrorHandling: function () {

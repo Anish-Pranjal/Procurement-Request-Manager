@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/util/MockServer"],function(e){"use strict";return{init:function(){var t=new e({rootUri:"/v2/northwind/northwind.svc/"});e.config({autoRespond:true,autoRespondAfter:200});var r=sap.ui.require.toUrl("procurement/localService/mainService");t.simulate(r+"/metadata.xml",{sMockdataBaseUrl:r+"/data",bGenerateMissingMockData:true});t.start()}}});
+//# sourceMappingURL=initMockServer.js.map

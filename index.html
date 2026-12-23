@@ -17,11 +17,26 @@
         data-sap-ui-resource-roots='{
             "procurement": "./"
         }'
-        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
         data-sap-ui-compat-version="edge"
         data-sap-ui-async="true"
         data-sap-ui-frame-options="trusted"
     ></script>
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            var fnStartApp = function () {
+                sap.ui.require(["sap/ui/core/ComponentSupport"]);
+            };
+
+            if (window.location.hostname.indexOf("github.io") !== -1) {
+                sap.ui.require(["procurement/localService/initMockServer"], function (initMockServer) {
+                    initMockServer.init();
+                    fnStartApp();
+                });
+            } else {
+                fnStartApp();
+            }
+        });
+    </script>
 </head>
 <body class="sapUiBody sapUiSizeCompact" id="content">
     <div
