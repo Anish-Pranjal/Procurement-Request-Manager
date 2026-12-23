@@ -1,0 +1,203 @@
+<mvc:View
+	controllerName="procurement.controller.SupplierDirectory"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	height="100%">
+
+	<f:FlexibleColumnLayout
+		id="fcl"
+		layout="{local>/fclLayout}"
+		backgroundDesign="Solid"
+		stateChange=".onFclStateChange">
+
+		<!-- ===================== MASTER COLUMN ===================== -->
+		<f:beginColumnPages>
+			<f:DynamicPage id="supplierMaster" fitContent="true" headerExpanded="true">
+				<f:title>
+					<f:DynamicPageTitle id="_IDGenDynamicPageTitle5">
+						<f:heading>
+							<Title id="_IDGenTitle8" text="{i18n>suppliersTitle}" level="H2"/>
+						</f:heading>
+					</f:DynamicPageTitle>
+				</f:title>
+
+				<f:header>
+					<f:DynamicPageHeader id="_IDGenDynamicPageHeader4" pinnable="false">
+						<SearchField id="_IDGenSearchField"
+							placeholder="{i18n>searchSuppliers}"
+							search=".onSupplierSearch"
+							liveChange=".onSupplierSearch"/>
+					</f:DynamicPageHeader>
+				</f:header>
+
+				<f:content>
+					<List
+						id="supplierList"
+						mode="SingleSelectMaster"
+						selectionChange=".onSupplierSelect"
+						noDataText="{i18n>noSuppliers}"
+						growing="true"
+						growingThreshold="30"
+						growingScrollToLoad="true"
+						items="{
+							path: '/Suppliers',
+							sorter: {path: 'CompanyName'},
+							templateShareable: false
+						}">
+						<StandardListItem id="_IDGenStandardListItem"
+							title="{CompanyName}"
+							description="{path: 'Country', formatter: '.formatter.formatCountry'}"
+							icon="sap-icon://supplier"
+							iconDensityAware="false"
+							iconInset="false"
+							type="Active"/>
+					</List>
+				</f:content>
+			</f:DynamicPage>
+		</f:beginColumnPages>
+
+		<!-- ===================== DETAIL COLUMN ===================== -->
+		<f:midColumnPages>
+			<uxap:ObjectPageLayout
+				id="supplierDetail"
+				showTitleInHeaderContent="true"
+				upperCaseAnchorBar="false">
+
+				<uxap:headerTitle>
+					<uxap:ObjectPageDynamicHeaderTitle id="_IDGenObjectPageDynamicHeaderTitle1">
+						<uxap:expandedHeading>
+							<Title id="_IDGenTitle9" text="{CompanyName}" wrapping="true" level="H2"/>
+						</uxap:expandedHeading>
+						<uxap:snappedHeading>
+							<Title id="_IDGenTitle10" text="{CompanyName}" wrapping="true" level="H2"/>
+						</uxap:snappedHeading>
+						<uxap:actions>
+							<Button
+								id="fullScreenButton"
+								type="Transparent"
+								icon="{local>/fclActions/fullScreenIcon}"
+								tooltip="{i18n>toggleFullScreen}"
+								visible="{= ${local>/fclActions/fullScreenIcon} !== '' }"
+								press=".onToggleFullScreen"/>
+							<Button
+								id="closeDetailButton"
+								type="Transparent"
+								icon="sap-icon://decline"
+								tooltip="{i18n>closeDetail}"
+								visible="{local>/fclActions/closeVisible}"
+								press=".onCloseDetail"/>
+						</uxap:actions>
+					</uxap:ObjectPageDynamicHeaderTitle>
+				</uxap:headerTitle>
+
+				<uxap:headerContent>
+					<FlexBox id="_IDGenFlexBox1" wrap="Wrap" fitContainer="true">
+						<VBox id="_IDGenVBox6" class="sapUiLargeMarginEnd">
+							<Label id="_IDGenLabel26" text="{i18n>labelContactName}"/>
+							<Text id="_IDGenText65" text="{ContactName}" class="sapUiTinyMarginBottom"/>
+							<Label id="_IDGenLabel27" text="{i18n>labelContactTitle}"/>
+							<Text id="_IDGenText66" text="{ContactTitle}"/>
+						</VBox>
+						<VBox id="_IDGenVBox7" class="sapUiLargeMarginEnd">
+							<Label id="_IDGenLabel28" text="{i18n>labelPhone}"/>
+							<Text id="_IDGenText67" text="{Phone}" class="sapUiTinyMarginBottom"/>
+							<Label id="_IDGenLabel29" text="{i18n>labelFax}"/>
+							<Text id="_IDGenText68" text="{= ${Fax} ? ${Fax} : ${i18n>notAvailable} }"/>
+						</VBox>
+						<VBox id="_IDGenVBox8">
+							<Label id="_IDGenLabel30" text="{i18n>labelCity}"/>
+							<Text id="_IDGenText69" text="{City}" class="sapUiTinyMarginBottom"/>
+							<Label id="_IDGenLabel31" text="{i18n>labelCountry}"/>
+							<Text id="_IDGenText70" text="{path: 'Country', formatter: '.formatter.formatCountry'}"/>
+						</VBox>
+					</FlexBox>
+				</uxap:headerContent>
+
+				<uxap:sections>
+
+					<uxap:ObjectPageSection id="_IDGenObjectPageSection" title="{i18n>sectionSupplierInfo}">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="_IDGenObjectPageSubSection3">
+								<uxap:blocks>
+									<form:SimpleForm id="_IDGenSimpleForm2"
+										editable="false"
+										layout="ResponsiveGridLayout"
+										labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+										columnsXL="2" columnsL="2" columnsM="1">
+										<form:content>
+											<Label id="_IDGenLabel32" text="{i18n>labelSupplierName}"/>
+											<Text id="_IDGenText71" text="{CompanyName}"/>
+
+											<Label id="_IDGenLabel33" text="{i18n>labelContactName}"/>
+											<Text id="_IDGenText72" text="{ContactName}"/>
+
+											<Label id="_IDGenLabel34" text="{i18n>labelPhone}"/>
+											<Text id="_IDGenText73" text="{Phone}"/>
+
+											<Label id="_IDGenLabel35" text="{i18n>labelFax}"/>
+											<Text id="_IDGenText74" text="{= ${Fax} ? ${Fax} : ${i18n>notAvailable} }"/>
+
+											<Label id="_IDGenLabel36" text="{i18n>labelAddress}"/>
+											<Text id="_IDGenText75" text="{Address}"/>
+
+											<Label id="_IDGenLabel37" text="{i18n>labelCity}"/>
+											<Text id="_IDGenText76" text="{City}"/>
+
+											<Label id="_IDGenLabel38" text="{i18n>labelCountry}"/>
+											<Text id="_IDGenText77" text="{path: 'Country', formatter: '.formatter.formatCountry'}"/>
+										</form:content>
+									</form:SimpleForm>
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+					<uxap:ObjectPageSection id="_IDGenObjectPageSection1" title="{i18n>sectionProductsSupplied}">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="_IDGenObjectPageSubSection4">
+								<uxap:blocks>
+									<Table
+										id="supplierProductsTable"
+										inset="false"
+										noDataText="{i18n>noSupplierProducts}"
+										items="{
+											path: 'Products',
+											sorter: {path: 'ProductName'},
+											templateShareable: false
+										}">
+										<columns>
+											<Column id="_IDGenColumn29" width="42%">
+												<Text id="_IDGenText78" text="{i18n>colProductName}"/>
+											</Column>
+											<Column id="_IDGenColumn30" width="28%" minScreenWidth="Tablet" demandPopin="true">
+												<Text id="_IDGenText79" text="{i18n>colCategory}"/>
+											</Column>
+											<Column id="_IDGenColumn31" width="30%" hAlign="End">
+												<Text id="_IDGenText80" text="{i18n>colUnitPrice}"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem id="_IDGenColumnListItem6" type="Navigation" press=".onSupplierProductPress">
+												<cells>
+													<ObjectIdentifier id="_IDGenObjectIdentifier8" title="{ProductName}" text="{QuantityPerUnit}"/>
+													<Text id="_IDGenText81" text="{Category/CategoryName}"/>
+													<ObjectNumber id="_IDGenObjectNumber2"
+														number="{path: 'UnitPrice', formatter: '.formatter.formatCurrency'}"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+				</uxap:sections>
+			</uxap:ObjectPageLayout>
+		</f:midColumnPages>
+
+	</f:FlexibleColumnLayout>
+</mvc:View>

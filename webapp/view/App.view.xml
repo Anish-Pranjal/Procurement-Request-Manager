@@ -1,0 +1,77 @@
+<mvc:View
+	controllerName="procurement.controller.App"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:tnt="sap.tnt"
+	displayBlock="true"
+	height="100%">
+
+	<tnt:ToolPage id="toolPage" sideExpanded="{local>/nav/sideExpanded}">
+
+		<tnt:header>
+			<tnt:ToolHeader id="_IDGenToolHeader">
+				<Button id="_IDGenButton5"
+					icon="sap-icon://menu2"
+					type="Transparent"
+					tooltip="{i18n>toggleNavigation}"
+					press=".onSideNavToggle"/>
+
+				<Title id="_IDGenTitle11" text="{i18n>appTitle}" level="H1" class="sapUiTinyMarginBegin"/>
+
+				<ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+
+				<Text id="_IDGenText84"
+					text="{local>/user/name}"
+					class="sapUiTinyMarginEnd prmToolHeaderText"/>
+
+				<SegmentedButton id="_IDGenSegmentedButton"
+					selectedKey="{local>/user/role}"
+					tooltip="{i18n>roleSwitchTooltip}"
+					selectionChange=".onRoleChange">
+					<items>
+						<SegmentedButtonItem id="_IDGenSegmentedButtonItem" key="Employee" text="{i18n>roleEmployee}" icon="sap-icon://employee"/>
+						<SegmentedButtonItem id="_IDGenSegmentedButtonItem1" key="Officer" text="{i18n>roleOfficer}" icon="sap-icon://official-service"/>
+					</items>
+				</SegmentedButton>
+			</tnt:ToolHeader>
+		</tnt:header>
+
+		<tnt:sideContent>
+			<tnt:SideNavigation id="_IDGenSideNavigation"
+				expanded="{local>/nav/sideExpanded}"
+				selectedKey="{local>/nav/selectedKey}"
+				itemSelect=".onNavItemSelect">
+				<tnt:NavigationList id="_IDGenNavigationList">
+					<tnt:NavigationListItem id="_IDGenNavigationListItem1"
+						key="dashboard"
+						text="{i18n>navDashboard}"
+						icon="sap-icon://home"/>
+					<tnt:NavigationListItem id="_IDGenNavigationListItem2"
+						key="productCatalog"
+						text="{i18n>navCatalog}"
+						icon="sap-icon://product"/>
+					<tnt:NavigationListItem id="_IDGenNavigationListItem3"
+						key="createRequest"
+						text="{i18n>navNewRequest}"
+						icon="sap-icon://add-document"/>
+					<tnt:NavigationListItem id="_IDGenNavigationListItem4"
+						key="suppliers"
+						text="{i18n>navSuppliers}"
+						icon="sap-icon://supplier"
+						visible="{= ${local>/user/role} === 'Officer' }"/>
+					<tnt:NavigationListItem id="_IDGenNavigationListItem5"
+						key="approvals"
+						text="{i18n>navApprovals}"
+						icon="sap-icon://approvals"
+						visible="{= ${local>/user/role} === 'Officer' }"/>
+				</tnt:NavigationList>
+			</tnt:SideNavigation>
+		</tnt:sideContent>
+
+		<tnt:mainContents>
+			<NavContainer id="appNavContainer" autoFocus="false"/>
+		</tnt:mainContents>
+
+	</tnt:ToolPage>
+
+</mvc:View>

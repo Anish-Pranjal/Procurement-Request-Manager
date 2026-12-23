@@ -1,0 +1,77 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form">
+
+	<Dialog
+		id="raiseRequestDialog"
+		title="{i18n>raiseRequestTitle}"
+		contentWidth="30rem"
+		draggable="true"
+		afterClose=".onRaiseRequestClose">
+
+		<content>
+			<MessageStrip id="_IDGenMessageStrip"
+				text="{i18n>quickRequestHint}"
+				type="Information"
+				showIcon="true"
+				class="sapUiSmallMargin"/>
+
+			<form:SimpleForm id="_IDGenSimpleForm4"
+				editable="true"
+				layout="ResponsiveGridLayout"
+				labelSpanS="12" labelSpanM="4" labelSpanL="4"
+				columnsL="1" columnsM="1">
+				<form:content>
+					<Label id="_IDGenLabel39" text="{i18n>labelProduct}"/>
+					<Text id="_IDGenText82" text="{ProductName}"/>
+
+					<Label id="_IDGenLabel40" text="{i18n>labelUnitPrice}"/>
+					<Text id="_IDGenText83" text="{path: 'UnitPrice', formatter: '.formatter.formatCurrency'}"/>
+
+					<Label id="_IDGenLabel41" text="{i18n>labelQuantity}" required="true"/>
+					<StepInput
+						id="dialogQuantity"
+						value="1"
+						min="1"
+						max="9999"
+						step="1"
+						width="9rem"
+						change=".onDialogQuantityChange"/>
+
+					<Label id="_IDGenLabel42" text="{i18n>labelPriority}"/>
+					<Select id="dialogPriority" selectedKey="Medium" width="12rem">
+						<core:Item id="_IDGenItem3" key="Low" text="{i18n>priorityLow}"/>
+						<core:Item id="_IDGenItem4" key="Medium" text="{i18n>priorityMedium}"/>
+						<core:Item id="_IDGenItem5" key="High" text="{i18n>priorityHigh}"/>
+					</Select>
+
+					<Label id="_IDGenLabel43" text="{i18n>labelNotes}" required="true"/>
+					<TextArea
+						id="dialogNotes"
+						rows="4"
+						maxLength="200"
+						showExceededText="true"
+						growing="false"
+						placeholder="{i18n>notesPlaceholder}"
+						liveChange=".onDialogNotesChange"/>
+				</form:content>
+			</form:SimpleForm>
+		</content>
+
+		<beginButton>
+			<Button
+				id="dialogSubmit"
+				type="Emphasized"
+				text="{i18n>submit}"
+				press=".onRaiseRequestSubmit"/>
+		</beginButton>
+		<endButton>
+			<Button id="_IDGenButton4"
+				text="{i18n>cancel}"
+				press=".onRaiseRequestCancel"/>
+		</endButton>
+
+	</Dialog>
+
+</core:FragmentDefinition>

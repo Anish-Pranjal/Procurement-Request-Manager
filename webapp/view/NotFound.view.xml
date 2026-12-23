@@ -1,0 +1,31 @@
+<mvc:View
+	controllerName="procurement.controller.NotFound"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	height="100%">
+
+	<f:DynamicPage id="notFoundPage" fitContent="true">
+		<f:title>
+			<f:DynamicPageTitle id="_IDGenDynamicPageTitle3">
+				<f:heading>
+					<Title id="_IDGenTitle4" text="{i18n>notFoundTitle}" level="H2"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<f:content>
+			<IllustratedMessage id="_IDGenIllustratedMessage1"
+				illustrationType="sapIllus-PageNotFound"
+				title="{i18n>notFoundTitle}"
+				description="{i18n>notFoundText}">
+				<additionalContent>
+					<Button id="_IDGenButton1"
+						type="Emphasized"
+						text="{i18n>backToDashboard}"
+						press=".onBackToDashboard"/>
+				</additionalContent>
+			</IllustratedMessage>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

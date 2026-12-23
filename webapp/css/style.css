@@ -1,0 +1,17 @@
+/*
+ * Layout-only overrides. No colours are declared here on purpose: status
+ * colour arrives through sap.ui.core.ValueState, never through CSS.
+ */
+
+.prmTile {
+	width: 14rem;
+}
+
+.prmToolHeaderText {
+	color: var(--sapShell_TextColor);
+}
+
+/* Give the KPI row breathing room when it wraps on narrow screens. */
+#kpiBox .sapMGT {
+	margin-bottom: 0.5rem;
+}

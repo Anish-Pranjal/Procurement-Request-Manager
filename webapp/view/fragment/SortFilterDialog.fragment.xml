@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<ViewSettingsDialog
+		id="sortFilterDialog"
+		title="{i18n>sortAndFilter}"
+		confirm=".onSortFilterConfirm"
+		resetFilters=".onSortFilterReset">
+
+		<sortItems>
+			<ViewSettingsItem id="_IDGenViewSettingsItem1" key="ProductName" text="{i18n>sortByName}" selected="true"/>
+			<ViewSettingsItem id="_IDGenViewSettingsItem2" key="UnitPrice" text="{i18n>sortByPrice}"/>
+			<ViewSettingsItem id="_IDGenViewSettingsItem3" key="UnitsInStock" text="{i18n>sortByStock}"/>
+		</sortItems>
+
+		<filterItems>
+			<!-- Category options come straight from the service. -->
+			<ViewSettingsFilterItem id="_IDGenViewSettingsFilterItem"
+				key="CategoryID"
+				text="{i18n>filterCategory}"
+				multiSelect="true"
+				items="{
+					path: '/Categories',
+					sorter: {path: 'CategoryName'},
+					templateShareable: false
+				}">
+				<items>
+					<ViewSettingsItem id="_IDGenViewSettingsItem4" key="{CategoryID}" text="{CategoryName}"/>
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem id="_IDGenViewSettingsFilterItem1" key="StockStatus" text="{i18n>filterStock}" multiSelect="true">
+				<items>
+					<ViewSettingsItem id="_IDGenViewSettingsItem5" key="IN" text="{i18n>stockIn}"/>
+					<ViewSettingsItem id="_IDGenViewSettingsItem6" key="LOW" text="{i18n>stockLow}"/>
+					<ViewSettingsItem id="_IDGenViewSettingsItem7" key="OUT" text="{i18n>stockOut}"/>
+				</items>
+			</ViewSettingsFilterItem>
+
+			<ViewSettingsFilterItem id="_IDGenViewSettingsFilterItem2" key="Discontinued" text="{i18n>filterAvailability}" multiSelect="false">
+				<items>
+					<ViewSettingsItem id="_IDGenViewSettingsItem8" key="ACTIVE" text="{i18n>filterActiveOnly}"/>
+					<ViewSettingsItem id="_IDGenViewSettingsItem9" key="DISCONTINUED" text="{i18n>filterDiscontinuedOnly}"/>
+				</items>
+			</ViewSettingsFilterItem>
+		</filterItems>
+
+	</ViewSettingsDialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,157 @@
+<mvc:View
+	controllerName="procurement.controller.CreateRequest"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form"
+	height="100%">
+
+	<f:DynamicPage id="createRequestPage" fitContent="false" showFooter="true">
+
+		<f:title>
+			<f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+				<f:heading>
+					<Title id="_IDGenTitle1" text="{i18n>createRequestTitle}" level="H2"/>
+				</f:heading>
+				<f:snappedContent>
+					<Text id="_IDGenText1" text="{i18n>createRequestSubtitle}"/>
+				</f:snappedContent>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<f:header>
+			<f:DynamicPageHeader id="_IDGenDynamicPageHeader1" pinnable="true">
+				<Text id="_IDGenText2" text="{i18n>createRequestSubtitle}"/>
+			</f:DynamicPageHeader>
+		</f:header>
+
+		<f:content>
+			<form:SimpleForm
+				id="requestForm"
+				editable="true"
+				layout="ResponsiveGridLayout"
+				labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+				adjustLabelSpan="false"
+				emptySpanXL="4" emptySpanL="3" emptySpanM="0" emptySpanS="0"
+				columnsXL="1" columnsL="1" columnsM="1"
+				singleContainerFullSize="false"
+				class="sapUiSmallMarginTop">
+
+				<form:title>
+					<core:Title id="_IDGenTitle2" text="{i18n>formSectionRequest}"/>
+				</form:title>
+
+				<form:content>
+
+					<Label id="_IDGenLabel2" text="{i18n>labelProduct}" required="true" labelFor="productCombo"/>
+					<ComboBox
+						id="productCombo"
+						width="24rem"
+						placeholder="{i18n>productPlaceholder}"
+						showSecondaryValues="true"
+						filterSecondaryValues="true"
+						selectionChange=".onProductSelected"
+						change=".onProductChanged"
+						busy="{= !${local>/productsLoaded} }"
+						items="{
+							path: 'local>/products',
+							templateShareable: false
+						}">
+						<core:ListItem id="_IDGenListItem"
+							key="{local>ProductID}"
+							text="{local>ProductName}"
+							additionalText="{local>CategoryName}"/>
+					</ComboBox>
+
+					<Label id="_IDGenLabel3" text="{i18n>labelCategory}" labelFor="categoryInput"/>
+					<Input
+						id="categoryInput"
+						width="24rem"
+						editable="false"
+						placeholder="{i18n>autoFilled}"
+						value="{local>/form/category}"/>
+
+					<Label id="_IDGenLabel4" text="{i18n>labelUnitPrice}" labelFor="priceInput"/>
+					<Input
+						id="priceInput"
+						width="12rem"
+						editable="false"
+						placeholder="{i18n>autoFilled}"
+						value="{path: 'local>/form/unitPrice', formatter: '.formatter.formatCurrency'}"/>
+
+					<Label id="_IDGenLabel5" text="{i18n>labelQuantity}" required="true" labelFor="quantityInput"/>
+					<StepInput
+						id="quantityInput"
+						width="10rem"
+						min="1"
+						max="99999"
+						step="1"
+						value="{local>/form/quantity}"
+						change=".onFieldChange"/>
+
+					<Label id="_IDGenLabel6" text="{i18n>labelRequiredBy}" required="true" labelFor="requiredByPicker"/>
+					<DatePicker
+						id="requiredByPicker"
+						width="14rem"
+						displayFormat="medium"
+						placeholder="{i18n>datePlaceholder}"
+						dateValue="{local>/form/requiredBy}"
+						change=".onFieldChange"/>
+
+					<Label id="_IDGenLabel7" text="{i18n>labelPriority}" labelFor="prioritySelect"/>
+					<Select
+						id="prioritySelect"
+						width="14rem"
+						selectedKey="{local>/form/priority}"
+						change=".onFieldChange">
+						<core:Item id="_IDGenItem" key="Low" text="{i18n>priorityLow}"/>
+						<core:Item id="_IDGenItem1" key="Medium" text="{i18n>priorityMedium}"/>
+						<core:Item id="_IDGenItem2" key="High" text="{i18n>priorityHigh}"/>
+					</Select>
+
+					<Label id="_IDGenLabel8" text="{i18n>labelJustification}" required="true" labelFor="justificationArea"/>
+					<TextArea
+						id="justificationArea"
+						width="24rem"
+						rows="5"
+						maxLength="200"
+						showExceededText="true"
+						placeholder="{i18n>justificationPlaceholder}"
+						value="{local>/form/justification}"
+						liveChange=".onFieldChange"/>
+
+					<Label id="_IDGenLabel9" text="{i18n>labelRequestedBy}" labelFor="requestedByInput"/>
+					<Input
+						id="requestedByInput"
+						width="18rem"
+						editable="false"
+						value="{local>/user/name}"/>
+
+				</form:content>
+			</form:SimpleForm>
+		</f:content>
+
+		<f:footer>
+			<OverflowToolbar id="_IDGenOverflowToolbar1">
+				<Button
+					id="messagePopoverButton"
+					icon="sap-icon://message-popup"
+					type="Negative"
+					visible="false"
+					press=".onOpenMessagePopover"/>
+				<ToolbarSpacer id="_IDGenToolbarSpacer"/>
+				<Button
+					id="submitButton"
+					type="Emphasized"
+					text="{i18n>submitRequest}"
+					press=".onSubmit"/>
+				<Button
+					id="cancelButton"
+					text="{i18n>cancel}"
+					press=".onCancel"/>
+			</OverflowToolbar>
+		</f:footer>
+
+	</f:DynamicPage>
+</mvc:View>
