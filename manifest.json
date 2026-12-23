@@ -78,7 +78,7 @@
 			},
 			"": {
 				"dataSource": "mainService",
-				"preload": true,
+				"preload": false,
 				"settings": {}
 			}
 		},
