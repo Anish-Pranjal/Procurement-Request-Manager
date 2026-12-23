@@ -1,0 +1,2 @@
+sap.ui.define(["procurement/controller/Dashboard.controller"],function(o){"use strict";QUnit.module("Dashboard Controller");QUnit.test("I should test the Dashboard controller",function(t){var n=new o;n.onInit();t.ok(n)})});
+//# sourceMappingURL=Dashboard.controller.js.map

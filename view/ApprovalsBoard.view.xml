@@ -1,0 +1,177 @@
+<mvc:View
+	controllerName="procurement.controller.ApprovalsBoard"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	height="100%">
+
+	<f:DynamicPage id="approvalsPage" fitContent="true">
+
+		<f:title>
+			<f:DynamicPageTitle id="_IDGenDynamicPageTitle2">
+				<f:heading>
+					<Title id="_IDGenTitle3" text="{i18n>approvalsTitle}" level="H2"/>
+				</f:heading>
+				<f:snappedContent>
+					<Text id="_IDGenText3" text="{i18n>approvalsSubtitle}"/>
+				</f:snappedContent>
+				<f:actions>
+					<Button
+						id="downloadReportButton"
+						text="{i18n>downloadReport}"
+						icon="sap-icon://download"
+						press=".onDownloadReport"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<f:header>
+			<f:DynamicPageHeader id="_IDGenDynamicPageHeader2" pinnable="true">
+				<Text id="_IDGenText4" text="{i18n>approvalsSubtitle}"/>
+			</f:DynamicPageHeader>
+		</f:header>
+
+		<f:content>
+			<IconTabBar
+				id="approvalsTabBar"
+				expandable="false"
+				stretchContentHeight="true"
+				selectedKey="Pending"
+				class="sapUiResponsiveContentPadding">
+
+				<items>
+					<IconTabFilter id="_IDGenIconTabFilter"
+						key="Pending"
+						icon="sap-icon://pending"
+						iconColor="Critical"
+						text="{i18n>tabPending}"
+						count="{path: 'local>/requests', formatter: '.formatter.countPending'}">
+						<Table
+							id="pendingTable"
+							inset="false"
+							noDataText="{i18n>noPending}"
+							items="{
+								path: 'local>/requests',
+								filters: [{path: 'status', operator: 'EQ', value1: 'Pending'}],
+								sorter: {path: 'requestId'},
+								templateShareable: false
+							}">
+							<columns>
+								<Column id="_IDGenColumn" width="11%"><Text id="_IDGenText5" text="{i18n>colRequestId}"/></Column>
+								<Column id="_IDGenColumn1" width="24%"><Text id="_IDGenText6" text="{i18n>colProductName}"/></Column>
+								<Column id="_IDGenColumn2" width="15%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText7" text="{i18n>colRequestedBy}"/></Column>
+								<Column id="_IDGenColumn3" width="9%" hAlign="End"><Text id="_IDGenText8" text="{i18n>colQuantity}"/></Column>
+								<Column id="_IDGenColumn4" width="13%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText9" text="{i18n>colPriority}"/></Column>
+								<Column id="_IDGenColumn5" width="16%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText10" text="{i18n>colRequiredBy}"/></Column>
+								<Column id="_IDGenColumn6" width="12%" hAlign="End"><Text id="_IDGenText11" text="{i18n>colActions}"/></Column>
+							</columns>
+							<items>
+								<ColumnListItem id="_IDGenColumnListItem">
+									<cells>
+										<ObjectIdentifier id="_IDGenObjectIdentifier" title="{local>requestId}"/>
+										<ObjectIdentifier id="_IDGenObjectIdentifier1" title="{local>productName}" text="{local>category}"/>
+										<Text id="_IDGenText12" text="{local>requestedBy}"/>
+										<Text id="_IDGenText13" text="{local>quantity}"/>
+										<ObjectStatus id="_IDGenObjectStatus1"
+											text="{path: 'local>priority', formatter: '.formatter.formatPriorityText'}"
+											state="{path: 'local>priority', formatter: '.formatter.formatPriorityState'}"/>
+										<Text id="_IDGenText14" text="{path: 'local>requiredBy', formatter: '.formatter.formatDate'}"/>
+										<Button id="_IDGenButton"
+											icon="sap-icon://overflow"
+											type="Transparent"
+											tooltip="{i18n>rowActions}"
+											press=".onOpenActionSheet"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</IconTabFilter>
+
+					<IconTabFilter id="_IDGenIconTabFilter1"
+						key="Approved"
+						icon="sap-icon://accept"
+						iconColor="Positive"
+						text="{i18n>tabApproved}"
+						count="{path: 'local>/requests', formatter: '.formatter.countApproved'}">
+						<Table
+							id="approvedTable"
+							inset="false"
+							noDataText="{i18n>noApproved}"
+							items="{
+								path: 'local>/requests',
+								filters: [{path: 'status', operator: 'EQ', value1: 'Approved'}],
+								sorter: {path: 'requestId'},
+								templateShareable: false
+							}">
+							<columns>
+								<Column id="_IDGenColumn7" width="13%"><Text id="_IDGenText15" text="{i18n>colRequestId}"/></Column>
+								<Column id="_IDGenColumn8" width="27%"><Text id="_IDGenText16" text="{i18n>colProductName}"/></Column>
+								<Column id="_IDGenColumn9" width="17%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText17" text="{i18n>colRequestedBy}"/></Column>
+								<Column id="_IDGenColumn10" width="10%" hAlign="End"><Text id="_IDGenText18" text="{i18n>colQuantity}"/></Column>
+								<Column id="_IDGenColumn11" width="15%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText19" text="{i18n>colPriority}"/></Column>
+								<Column id="_IDGenColumn12" width="18%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText20" text="{i18n>colRequiredBy}"/></Column>
+							</columns>
+							<items>
+								<ColumnListItem id="_IDGenColumnListItem1">
+									<cells>
+										<ObjectIdentifier id="_IDGenObjectIdentifier2" title="{local>requestId}"/>
+										<ObjectIdentifier id="_IDGenObjectIdentifier3" title="{local>productName}" text="{local>category}"/>
+										<Text id="_IDGenText21" text="{local>requestedBy}"/>
+										<Text id="_IDGenText22" text="{local>quantity}"/>
+										<ObjectStatus id="_IDGenObjectStatus2"
+											text="{path: 'local>priority', formatter: '.formatter.formatPriorityText'}"
+											state="{path: 'local>priority', formatter: '.formatter.formatPriorityState'}"/>
+										<Text id="_IDGenText23" text="{path: 'local>requiredBy', formatter: '.formatter.formatDate'}"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</IconTabFilter>
+
+					<IconTabFilter id="_IDGenIconTabFilter2"
+						key="Rejected"
+						icon="sap-icon://decline"
+						iconColor="Negative"
+						text="{i18n>tabRejected}"
+						count="{path: 'local>/requests', formatter: '.formatter.countRejected'}">
+						<Table
+							id="rejectedTable"
+							inset="false"
+							noDataText="{i18n>noRejected}"
+							items="{
+								path: 'local>/requests',
+								filters: [{path: 'status', operator: 'EQ', value1: 'Rejected'}],
+								sorter: {path: 'requestId'},
+								templateShareable: false
+							}">
+							<columns>
+								<Column id="_IDGenColumn13" width="13%"><Text id="_IDGenText24" text="{i18n>colRequestId}"/></Column>
+								<Column id="_IDGenColumn14" width="27%"><Text id="_IDGenText25" text="{i18n>colProductName}"/></Column>
+								<Column id="_IDGenColumn15" width="17%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText26" text="{i18n>colRequestedBy}"/></Column>
+								<Column id="_IDGenColumn16" width="10%" hAlign="End"><Text id="_IDGenText27" text="{i18n>colQuantity}"/></Column>
+								<Column id="_IDGenColumn17" width="15%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText28" text="{i18n>colPriority}"/></Column>
+								<Column id="_IDGenColumn18" width="18%" minScreenWidth="Tablet" demandPopin="true"><Text id="_IDGenText29" text="{i18n>colRequiredBy}"/></Column>
+							</columns>
+							<items>
+								<ColumnListItem id="_IDGenColumnListItem2">
+									<cells>
+										<ObjectIdentifier id="_IDGenObjectIdentifier4" title="{local>requestId}"/>
+										<ObjectIdentifier id="_IDGenObjectIdentifier5" title="{local>productName}" text="{local>category}"/>
+										<Text id="_IDGenText30" text="{local>requestedBy}"/>
+										<Text id="_IDGenText31" text="{local>quantity}"/>
+										<ObjectStatus id="_IDGenObjectStatus3"
+											text="{path: 'local>priority', formatter: '.formatter.formatPriorityText'}"
+											state="{path: 'local>priority', formatter: '.formatter.formatPriorityState'}"/>
+										<Text id="_IDGenText32" text="{path: 'local>requiredBy', formatter: '.formatter.formatDate'}"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</IconTabFilter>
+				</items>
+
+			</IconTabBar>
+		</f:content>
+
+	</f:DynamicPage>
+</mvc:View>

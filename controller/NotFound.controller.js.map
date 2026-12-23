@@ -1,0 +1,1 @@
+{"version":3,"file":"NotFound.controller.js","names":["sap","ui","define","BaseController","extend","onBackToDashboard","this","getRouter","navTo"],"sources":["NotFound-dbg.controller.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CACb,yCACE,SAAUC,GACZ,aAEA,OAAOA,EAAeC,OAAO,kCAAmC,CAE/DC,kBAAmB,WAClBC,KAAKC,YAAYC,MAAM,YAAa,CAAC,EAAG,KACzC,GAEF","ignoreList":[]}

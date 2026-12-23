@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<ActionSheet
+		id="approvalActionSheet"
+		title="{i18n>rowActions}"
+		placement="Bottom">
+		<buttons>
+			<Button id="_IDGenButton6"
+				text="{i18n>approve}"
+				icon="sap-icon://accept"
+				press=".onApprove"/>
+			<Button id="_IDGenButton7"
+				text="{i18n>reject}"
+				icon="sap-icon://decline"
+				press=".onReject"/>
+		</buttons>
+	</ActionSheet>
+
+</core:FragmentDefinition>

@@ -1,0 +1,106 @@
+<mvc:View
+	controllerName="procurement.controller.ProductCatalog"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	height="100%">
+
+	<f:DynamicPage id="catalogPage" fitContent="true">
+
+		<f:title>
+			<f:DynamicPageTitle id="_IDGenDynamicPageTitle4">
+				<f:heading>
+					<Title id="_IDGenTitle5" text="{i18n>catalogTitle}" level="H2"/>
+				</f:heading>
+				<f:snappedContent>
+					<Text id="_IDGenText33" text="{i18n>catalogSubtitle}"/>
+				</f:snappedContent>
+				<f:actions>
+					<Button
+						id="sortFilterButton"
+						text="{i18n>sortAndFilter}"
+						icon="sap-icon://sort"
+						press=".onOpenSortFilter"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<f:header>
+			<f:DynamicPageHeader id="_IDGenDynamicPageHeader3" pinnable="true">
+				<VBox id="_IDGenVBox1">
+					<Text id="_IDGenText34" text="{i18n>catalogSubtitle}" class="sapUiTinyMarginBottom"/>
+					<SearchField
+						id="productSearch"
+						width="22rem"
+						placeholder="{i18n>searchPlaceholder}"
+						search=".onSearch"
+						liveChange=".onSearch"/>
+				</VBox>
+			</f:DynamicPageHeader>
+		</f:header>
+
+		<f:content>
+			<Table
+				id="productsTable"
+				inset="false"
+				sticky="ColumnHeaders"
+				growing="true"
+				growingThreshold="10"
+				growingScrollToLoad="true"
+				noDataText="{i18n>noProducts}"
+				updateFinished=".onTableUpdateFinished"
+				items="{
+					path: '/Products',
+					parameters: {expand: 'Category'},
+					sorter: {path: 'ProductName'},
+					templateShareable: false
+				}">
+
+				<headerToolbar>
+					<OverflowToolbar id="_IDGenOverflowToolbar">
+						<Title id="tableHeader" text="{i18n>productsHeader}" level="H3"/>
+						<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+					</OverflowToolbar>
+				</headerToolbar>
+
+				<columns>
+					<Column id="_IDGenColumn19" width="30%">
+						<Text id="_IDGenText35" text="{i18n>colProductName}"/>
+					</Column>
+					<Column id="_IDGenColumn20" width="18%" minScreenWidth="Tablet" demandPopin="true">
+						<Text id="_IDGenText36" text="{i18n>colCategory}"/>
+					</Column>
+					<Column id="_IDGenColumn21" width="14%" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+						<Text id="_IDGenText37" text="{i18n>colUnitPrice}"/>
+					</Column>
+					<Column id="_IDGenColumn22" width="14%" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+						<Text id="_IDGenText38" text="{i18n>colUnitsInStock}"/>
+					</Column>
+					<Column id="_IDGenColumn23" width="16%">
+						<Text id="_IDGenText39" text="{i18n>colStatus}"/>
+					</Column>
+				</columns>
+
+				<items>
+					<ColumnListItem id="_IDGenColumnListItem3" type="Navigation" press=".onProductPress">
+						<cells>
+							<ObjectIdentifier id="_IDGenObjectIdentifier6"
+								title="{ProductName}"
+								text="{QuantityPerUnit}"/>
+							<Text id="_IDGenText40" text="{Category/CategoryName}"/>
+							<ObjectNumber id="_IDGenObjectNumber1"
+								number="{path: 'UnitPrice', formatter: '.formatter.formatCurrency'}"
+								emphasized="false"/>
+							<Text id="_IDGenText41" text="{UnitsInStock}"/>
+							<ObjectStatus id="_IDGenObjectStatus"
+								text="{path: 'UnitsInStock', formatter: '.formatter.formatStockStatus'}"
+								state="{path: 'UnitsInStock', formatter: '.formatter.formatStockState'}"
+								inverted="false"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</f:content>
+
+	</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,2 @@
+sap.ui.define(["procurement/controller/BaseController"],function(o){"use strict";return o.extend("procurement.controller.NotFound",{onBackToDashboard:function(){this.getRouter().navTo("dashboard",{},true)}})});
+//# sourceMappingURL=NotFound.controller.js.map

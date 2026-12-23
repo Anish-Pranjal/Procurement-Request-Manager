@@ -1,0 +1,132 @@
+<mvc:View
+	controllerName="procurement.controller.Dashboard"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:core="sap.ui.core"
+	height="100%">
+
+	<f:DynamicPage id="dashboardPage" fitContent="false">
+
+		<f:title>
+			<f:DynamicPageTitle id="_IDGenDynamicPageTitle">
+				<f:heading>
+					<Title id="_IDGenTitle" text="{i18n>dashboardTitle}" level="H2"/>
+				</f:heading>
+				<f:expandedContent>
+					<Label id="_IDGenLabel" text="{local>/user/name} · {local>/user/role}"/>
+				</f:expandedContent>
+				<f:snappedContent>
+					<Label id="_IDGenLabel1" text="{local>/user/name} · {local>/user/role}"/>
+				</f:snappedContent>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<f:header>
+			<f:DynamicPageHeader id="_IDGenDynamicPageHeader" pinnable="true">
+				<MessageStrip
+					id="pendingStrip"
+					type="Warning"
+					showIcon="true"
+					class="sapUiSmallMarginBottom"
+					text="{
+						path: 'local>/requests',
+						formatter: '.formatter.pendingStripText'
+					}"
+					visible="{
+						path: 'local>/requests',
+						formatter: '.formatter.hasPending'
+					}"/>
+				<Text id="_IDGenText" text="{i18n>dashboardSubtitle}"/>
+			</f:DynamicPageHeader>
+		</f:header>
+
+		<f:content>
+			<VBox id="_IDGenVBox" class="sapUiSmallMargin">
+
+				<!-- ===== KPI tiles ===== -->
+				<HBox wrap="Wrap" class="sapUiSmallMarginBottom" id="kpiBox">
+
+					<GenericTile id="_IDGenGenericTile"
+						class="sapUiTinyMarginEnd sapUiTinyMarginBottom prmTile"
+						header="{i18n>kpiProducts}"
+						subheader="{i18n>kpiProductsSub}"
+						press=".onProductsTilePress">
+						<TileContent id="_IDGenTileContent" unit="{i18n>unitItems}">
+							<NumericContent id="_IDGenNumericContent"
+								value="{local>/kpi/products}"
+								icon="sap-icon://product"
+								withMargin="false"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile id="_IDGenGenericTile1"
+						class="sapUiTinyMarginEnd sapUiTinyMarginBottom prmTile"
+						header="{i18n>kpiPending}"
+						subheader="{i18n>kpiPendingSub}"
+						press=".onApprovalsTilePress">
+						<TileContent id="_IDGenTileContent1" unit="{i18n>unitRequests}">
+							<NumericContent id="_IDGenNumericContent1"
+								value="{path: 'local>/requests', formatter: '.formatter.countPending'}"
+								valueColor="{path: 'local>/requests', formatter: '.formatter.pendingValueColor'}"
+								icon="sap-icon://pending"
+								withMargin="false"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile id="_IDGenGenericTile2"
+						class="sapUiTinyMarginEnd sapUiTinyMarginBottom prmTile"
+						header="{i18n>kpiApproved}"
+						subheader="{i18n>kpiApprovedSub}"
+						press=".onApprovalsTilePress">
+						<TileContent id="_IDGenTileContent2" unit="{i18n>unitRequests}">
+							<NumericContent id="_IDGenNumericContent2"
+								value="{path: 'local>/requests', formatter: '.formatter.countApprovedThisMonth'}"
+								valueColor="Good"
+								icon="sap-icon://accept"
+								withMargin="false"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile id="_IDGenGenericTile3"
+						class="sapUiTinyMarginEnd sapUiTinyMarginBottom prmTile"
+						header="{i18n>kpiSuppliers}"
+						subheader="{i18n>kpiSuppliersSub}"
+						press=".onSuppliersTilePress">
+						<TileContent id="_IDGenTileContent3" unit="{i18n>unitCompanies}">
+							<NumericContent id="_IDGenNumericContent3"
+								value="{local>/kpi/suppliers}"
+								icon="sap-icon://supplier"
+								withMargin="false"/>
+						</TileContent>
+					</GenericTile>
+
+				</HBox>
+
+				<!-- ===== Recent orders ===== -->
+				<Panel id="_IDGenPanel" headerText="{i18n>recentOrders}" class="sapUiNoContentPadding">
+					<List
+						id="recentOrdersList"
+						noDataText="{i18n>noOrders}"
+						items="{
+							path: '/Orders',
+							parameters: {expand: 'Customer'},
+							sorter: {path: 'OrderDate', descending: true},
+							length: 5,
+							templateShareable: false
+						}">
+						<StandardListItem id="_IDGenStandardListItem1"
+							title="{i18n>orderPrefix} {OrderID}"
+							description="{Customer/CompanyName}"
+							info="{path: 'OrderDate', formatter: '.formatter.formatDate'}"
+							icon="sap-icon://sales-order"
+							iconDensityAware="false"
+							iconInset="false"/>
+					</List>
+				</Panel>
+
+			</VBox>
+		</f:content>
+
+	</f:DynamicPage>
+</mvc:View>
